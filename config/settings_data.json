@@ -13,6 +13,7 @@
     "container_width": 1340,
     "section_header_alignment": "center",
     "page_transition": true,
+    "enable_drawer_cart_note": false,
     "animations": "fade-in-up",
     "color_header_text_transparent": "#ffffff",
     "color_badge_sale": "#d76138",

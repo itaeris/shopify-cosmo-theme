@@ -27,16 +27,11 @@
           "settings": {
             "show_additional_checkout_buttons": true
           }
-        },
-        "04014e75-f424-41bf-b401-8f80a2f2582f": {
-          "type": "note",
-          "settings": {}
         }
       },
       "block_order": [
         "subtotal",
-        "buttons",
-        "04014e75-f424-41bf-b401-8f80a2f2582f"
+        "buttons"
       ],
       "settings": {}
     },
