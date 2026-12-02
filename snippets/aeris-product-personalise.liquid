@@ -20,7 +20,7 @@
 
   <div class="aeris-personalise__panel" hidden>
     <p class="aeris-personalise__heading">Personalise your Coco</p>
-    <p class="aeris-personalise__hint">Up to 3 letters. Added on the product and sent with the order.</p>
+    <p class="aeris-personalise__hint">Please enter letters only (A–Z), up to 3 characters. No numbers, symbols, or emojis.</p>
 
     <label class="aeris-personalise__field">
       <span>Letters</span>
@@ -29,6 +29,7 @@
         name="properties[Monogram]"
         form="{{ product_form_id }}"
         maxlength="3"
+        pattern="[A-Za-z]{0,3}"
         placeholder="JS"
         data-aeris-letters
         data-aeris-monogram-field
@@ -41,10 +42,22 @@
     <input type="hidden" name="properties[Monogram colour]" form="{{ product_form_id }}" value="Gold" data-aeris-monogram-field {% unless monogram_selected %}disabled{% endunless %}>
   </div>
 </div>
+<p class="aeris-plain-note" data-aeris-plain-note {% if monogram_selected %}hidden{% endif %}>You selected Plain / Non-Monogram. Your order will follow the selected variant.</p>
 
 <style>
-  .aeris-personalise[hidden] {
+  .aeris-personalise[hidden],
+  .aeris-plain-note[hidden] {
     display: none !important;
+  }
+  .aeris-plain-note {
+    margin: 0 0 1.6rem;
+    padding: 1.4rem 1.6rem;
+    border: 1px solid #e6e1da;
+    border-radius: 1.2rem;
+    background: #faf8f5;
+    color: #1c1c1c;
+    font-size: 1.3rem;
+    line-height: 1.5;
   }
   .aeris-personalise__toggle {
     display: flex;
@@ -119,6 +132,7 @@
 <script>
   (function () {
     var root = document.querySelector('[data-aeris-personalise]');
+    var plainNote = document.querySelector('[data-aeris-plain-note]');
     if (!root) return;
     var toggle = root.querySelector('.aeris-personalise__toggle');
     var panel = root.querySelector('.aeris-personalise__panel');
@@ -162,6 +176,7 @@
     function syncVariant(variant) {
       var on = isMonogram(variant);
       root.hidden = !on;
+      if (plainNote) plainNote.hidden = on;
       fields.forEach(function (field) {
         field.disabled = !on;
       });
@@ -212,7 +227,7 @@
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
     function paint() {
-      var value = (letters.value || '').slice(0, 3).toUpperCase();
+      var value = (letters.value || '').replace(/[^A-Za-z]/g, '').slice(0, 3).toUpperCase();
       letters.value = value;
       mark.textContent = value;
       mark.hidden = value.length === 0;

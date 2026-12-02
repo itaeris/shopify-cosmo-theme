@@ -223,9 +223,9 @@
             "show_small_image": false,
             "small_image": "shopify://shop_images/MAIN_BANNER_WEB_-_1.jpg",
             "heading": "GWP",
-            "subtitle": "<p>Unlock Your True Power</p>",
+            "subtitle": "",
             "button_text": "Shop now",
-            "button_link": ""
+            "button_link": "shopify://products/gwp-aeris-merlot-tumblr-website"
           }
         },
         "slide_WPaDFX": {

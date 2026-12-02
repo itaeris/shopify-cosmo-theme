@@ -1,0 +1,27 @@
+{%- liquid
+  assign show_plain_note = false
+  for item in cart.items
+    assign item_title = item.variant.title | downcase
+    assign item_handle = item.product.handle
+    if item_handle contains 'coco-vanity' or item_handle contains 'vanity-bag' or item.product.tags contains 'personalise'
+      unless item_title contains 'monogram'
+        assign show_plain_note = true
+      endunless
+    endif
+  endfor
+-%}
+{%- if show_plain_note -%}
+<p class="aeris-plain-note">You selected Plain / Non-Monogram. Your order will follow the selected variant.</p>
+<style>
+  .aeris-plain-note {
+    margin: 0 0 1.2rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid #e6e1da;
+    border-radius: 1.2rem;
+    background: #faf8f5;
+    color: #1c1c1c;
+    font-size: 1.3rem;
+    line-height: 1.5;
+  }
+</style>
+{%- endif -%}

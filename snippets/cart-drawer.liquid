@@ -309,6 +309,7 @@
                 class="f-cart-drawer__buttons"
                 {{ block.shopify_attributes }}
               >
+                {% render 'aeris-plain-note' %}
                 <form
                   id="CartDrawer"
                   action="{{ routes.cart_url }}"
