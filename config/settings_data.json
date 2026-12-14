@@ -13,7 +13,6 @@
     "container_width": 1340,
     "section_header_alignment": "center",
     "page_transition": true,
-    "enable_drawer_cart_note": false,
     "animations": "fade-in-up",
     "color_header_text_transparent": "#ffffff",
     "color_badge_sale": "#d76138",
@@ -50,6 +49,7 @@
     "predictive_search_most_searched_keywords": "Kits, Skincare, Sublinguals",
     "predictive_search_collection": "",
     "cart_icon": "shopping-cart",
+    "enable_drawer_cart_note": false,
     "collection_list": [],
     "show_free_shipping_message": true,
     "free_shipping_limit": "150000",
@@ -79,7 +79,7 @@
     "aeris_gift_trigger_2": [
       "merlot-complete-brush-set"
     ],
-    "aeris_whatsapp_number": "085284656774",
+    "aeris_whatsapp_number": "085220485124",
     "social_twitter_link": "",
     "social_facebook_link": "https://www.facebook.com/aerisbeaute/",
     "social_pinterest_link": "",
@@ -133,6 +133,129 @@
             "aeris-beaute-coco-vanity-bag-tas-pouch-make-up-skincare-travel-premium-aesthetic-fashionable",
             "aeris-beaute-the-loulou-leather-pouch-tas-pouch-make-up-skincare-travel-premium-aesthetic-fashionable"
           ]
+        }
+      },
+      "aeris-career": {
+        "type": "aeris-career",
+        "blocks": {
+          "principle_customer": {
+            "type": "principle",
+            "settings": {
+              "title": "Customer first",
+              "text": "<p>We start with the person holding the product. Trust is earned by listening, and by making the experience feel as considered as the object itself.</p>"
+            }
+          },
+          "principle_craft": {
+            "type": "principle",
+            "settings": {
+              "title": "Craft",
+              "text": "<p>Materials, finish, and the small details are the work. We would rather refine something than rush it out.</p>"
+            }
+          },
+          "principle_growth": {
+            "type": "principle",
+            "settings": {
+              "title": "Growth",
+              "text": "<p>We are still learning. Feedback is useful, and getting better at the job is part of the job.</p>"
+            }
+          },
+          "principle_standards": {
+            "type": "principle",
+            "settings": {
+              "title": "High standards",
+              "text": "<p>What we ship, write, and photograph should feel like Aeris. If it does not, we change it.</p>"
+            }
+          },
+          "principle_care": {
+            "type": "principle",
+            "settings": {
+              "title": "Care",
+              "text": "<p>The way we treat customers, stockists, and each other is part of the brand. Leave the work a little better than you found it.</p>"
+            }
+          },
+          "slide_1": {
+            "type": "slide",
+            "settings": {
+              "image": "shopify://shop_images/studio.webp"
+            }
+          },
+          "slide_2": {
+            "type": "slide",
+            "settings": {
+              "image": "shopify://shop_images/pantry.webp"
+            }
+          },
+          "slide_3": {
+            "type": "slide",
+            "settings": {
+              "image": "shopify://shop_images/meeting-room.webp"
+            }
+          },
+          "faq_1": {
+            "type": "faq",
+            "settings": {
+              "question": "How will I know if I have been selected?",
+              "answer": "<p>If you are selected for an interview, we will email you to arrange the next step. We are not able to share a live status for every application.</p>"
+            }
+          },
+          "faq_2": {
+            "type": "faq",
+            "settings": {
+              "question": "Will you tell me when a role has been filled?",
+              "answer": "<p>We cannot write to everyone when a role closes. If you email us about a specific role, we will tell you if it is no longer open.</p>"
+            }
+          },
+          "faq_3": {
+            "type": "faq",
+            "settings": {
+              "question": "Do you hire interns and new graduates?",
+              "answer": "<p>Yes, when a role is open to interns or fresh graduates it is listed on our careers site. If nothing is listed there, we do not have an opening right now.</p>"
+            }
+          },
+          "faq_4": {
+            "type": "faq",
+            "settings": {
+              "question": "Do you offer remote work?",
+              "answer": "<p>Most roles are based at our Jakarta studio and warehouse. A hybrid arrangement is sometimes possible, depending on the role.</p>"
+            }
+          },
+          "faq_5": {
+            "type": "faq",
+            "settings": {
+              "question": "I do not match every requirement. Should I still apply?",
+              "answer": "<p>Yes. If the work described in the role is something you can do, send your application. We read for relevant experience, not a perfect checklist.</p>"
+            }
+          }
+        },
+        "block_order": [
+          "principle_customer",
+          "principle_craft",
+          "principle_growth",
+          "principle_standards",
+          "principle_care",
+          "slide_1",
+          "slide_2",
+          "slide_3",
+          "faq_1",
+          "faq_2",
+          "faq_3",
+          "faq_4",
+          "faq_5"
+        ],
+        "settings": {
+          "kicker": "Careers",
+          "eyebrow": "Join our team",
+          "intro": "<p>Aeris Beauté is built by people who care about craft and the customer holding the product. We are looking for artists, operators, and specialists who want to grow a beauty brand with quiet luxury at its centre.</p>",
+          "intro_image": "shopify://shop_images/1785236569716.jpg",
+          "principles_heading": "Our principles",
+          "life_heading": "Life at Aeris",
+          "life_text": "<p>We work from our Jakarta studio and warehouse. The week includes product training, time with the objects we make, and room to get better at the work.</p>",
+          "faq_heading": "FAQ",
+          "roles_heading": "Open roles",
+          "office_address": "Aeris Beauté Warehouse\nJl. DI. Panjaitan No.138, RT.15/RW.2\nCipinang Besar Selatan, Jatinegara\nJakarta Timur 13410",
+          "roles_note": "Current openings are listed on our careers site.",
+          "apply_label": "View open roles",
+          "apply_url": "https://career.aerisbeaute.com/"
         }
       },
       "announcement-bar": {

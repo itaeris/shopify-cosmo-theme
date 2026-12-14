@@ -17,6 +17,7 @@
     </svg>
     Personalise
   </button>
+  <p class="aeris-preorder-note">Pre-order 10 working days</p>
 
   <div class="aeris-personalise__panel" hidden>
     <p class="aeris-personalise__heading">Personalise your Coco</p>
@@ -40,6 +41,7 @@
     <input type="hidden" name="properties[Monogram font]" form="{{ product_form_id }}" value="Times New Roman" data-aeris-monogram-field {% unless monogram_selected %}disabled{% endunless %}>
     <input type="hidden" name="properties[Monogram size]" form="{{ product_form_id }}" value="11pt" data-aeris-monogram-field {% unless monogram_selected %}disabled{% endunless %}>
     <input type="hidden" name="properties[Monogram colour]" form="{{ product_form_id }}" value="Gold" data-aeris-monogram-field {% unless monogram_selected %}disabled{% endunless %}>
+    <input type="hidden" name="properties[Pre-order]" form="{{ product_form_id }}" value="10 working days" data-aeris-monogram-field {% unless monogram_selected %}disabled{% endunless %}>
   </div>
 </div>
 <p class="aeris-plain-note" data-aeris-plain-note {% if monogram_selected %}hidden{% endif %}>You selected Plain / Non-Monogram. Your order will follow the selected variant.</p>
@@ -58,6 +60,13 @@
     color: #1c1c1c;
     font-size: 1.3rem;
     line-height: 1.5;
+  }
+  .aeris-preorder-note {
+    margin: 0 0 1.2rem;
+    color: #6f6862;
+    font-size: 1.3rem;
+    line-height: 1.4;
+    text-align: center;
   }
   .aeris-personalise__toggle {
     display: flex;

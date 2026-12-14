@@ -1,0 +1,474 @@
+<section class="aeris-career">
+  <div class="aeris-career__intro">
+    <div class="aeris-career__portrait">
+      <div class="aeris-career__frame">
+        {%- if section.settings.intro_image != blank -%}
+          {{ section.settings.intro_image | image_url: width: 1200 | image_tag: alt: section.settings.intro_image.alt, widths: '600, 900, 1200', sizes: '(min-width: 990px) 42rem, 100vw' }}
+        {%- else -%}
+          <img src="{{ 'TT_02644.jpg' | file_img_url: '1200x' }}" alt="" width="1200" height="1200">
+        {%- endif -%}
+      </div>
+      <p class="aeris-career__kicker">{{ section.settings.kicker }}</p>
+    </div>
+    <div class="aeris-career__copy">
+      <p class="aeris-career__eyebrow">{{ section.settings.eyebrow }}</p>
+      <div class="aeris-career__lead rte">{{ section.settings.intro }}</div>
+      <p class="aeris-career__eyebrow">{{ section.settings.principles_heading }}</p>
+      <div class="aeris-career__principles">
+        {%- assign principle_open = true -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'principle' and block.settings.title != blank -%}
+            <details {% if principle_open %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.title }}</summary>
+              <div class="rte">{{ block.settings.text }}</div>
+            </details>
+            {%- assign principle_open = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+  </div>
+
+  <div class="aeris-career__life">
+    <div>
+      <h2>{{ section.settings.life_heading }}</h2>
+      <div class="rte">{{ section.settings.life_text }}</div>
+    </div>
+    {%- assign slide_index = 0 -%}
+    {%- for block in section.blocks -%}
+      {%- if block.type == 'slide' and block.settings.image != blank -%}
+        {%- assign slide_index = slide_index | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    <div class="aeris-career__show" data-aeris-show role="region" aria-label="Life at Aeris photos" {% if slide_index == 0 %}hidden{% endif %}>
+      <div class="aeris-career__track" data-aeris-track>
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'slide' and block.settings.image != blank -%}
+            <div class="aeris-career__slide" {{ block.shopify_attributes }}>
+              {{ block.settings.image | image_url: width: 1800 | image_tag: alt: block.settings.image.alt, widths: '800, 1200, 1800', sizes: '(min-width: 990px) 70vw, 100vw', loading: 'lazy' }}
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+      {%- if slide_index > 1 -%}
+        <div class="aeris-career__dots">
+          {%- for i in (1..slide_index) -%}
+            <button type="button" class="{% if forloop.first %}is-active{% endif %}" data-aeris-dot aria-label="Photo {{ i }}" {% if forloop.first %}aria-current="true"{% endif %}></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <div class="aeris-career__split">
+    <div>
+      <h2>{{ section.settings.faq_heading }}</h2>
+      <div class="aeris-career__faq">
+        {%- assign faq_open = true -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'faq' and block.settings.question != blank -%}
+            <details {% if faq_open %}open{% endif %} {{ block.shopify_attributes }}>
+              <summary>{{ block.settings.question }}</summary>
+              <div class="rte">{{ block.settings.answer }}</div>
+            </details>
+            {%- assign faq_open = false -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    </div>
+    <div>
+      <h2>{{ section.settings.roles_heading }}</h2>
+      {%- if section.settings.office_address != blank -%}
+        <p class="aeris-career__address">{{ section.settings.office_address | newline_to_br }}</p>
+      {%- endif -%}
+      {%- if section.settings.roles_note != blank -%}
+        <p class="aeris-career__roles-note">{{ section.settings.roles_note }}</p>
+      {%- endif -%}
+      {%- if section.settings.apply_url != blank -%}
+        <a class="aeris-career__cta" href="{{ section.settings.apply_url }}">{{ section.settings.apply_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    document.querySelectorAll('[data-aeris-show]').forEach(function (root) {
+      if (root.dataset.ready) return;
+      root.dataset.ready = 'true';
+      var track = root.querySelector('[data-aeris-track]');
+      var dots = root.querySelectorAll('[data-aeris-dot]');
+      var total = dots.length;
+      if (total < 2) return;
+      var index = 0;
+      var startX = 0;
+      var dragging = false;
+      var pointerId = null;
+
+      function go(next) {
+        index = (next + total) % total;
+        track.style.transition = '';
+        track.style.transform = 'translateX(' + (-index * 100) + '%)';
+        dots.forEach(function (dot, i) {
+          var on = i === index;
+          dot.classList.toggle('is-active', on);
+          if (on) dot.setAttribute('aria-current', 'true');
+          else dot.removeAttribute('aria-current');
+        });
+      }
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function () { go(i); });
+      });
+
+      root.addEventListener('dragstart', function (event) { event.preventDefault(); });
+
+      root.addEventListener('pointerdown', function (event) {
+        if (event.button !== 0 || event.target.closest('[data-aeris-dot]')) return;
+        dragging = true;
+        pointerId = event.pointerId;
+        startX = event.clientX;
+        try { root.setPointerCapture(event.pointerId); } catch (error) {}
+        root.classList.add('is-dragging');
+        track.style.transition = 'none';
+      });
+
+      root.addEventListener('pointermove', function (event) {
+        if (!dragging || event.pointerId !== pointerId) return;
+        var shift = event.clientX - startX;
+        track.style.transform = 'translateX(calc(' + (-index * 100) + '% + ' + shift + 'px))';
+      });
+
+      function endDrag(event) {
+        if (!dragging || event.pointerId !== pointerId) return;
+        dragging = false;
+        root.classList.remove('is-dragging');
+        var shift = event.clientX - startX;
+        if (shift <= -40) go(index + 1);
+        else if (shift >= 40) go(index - 1);
+        else go(index);
+      }
+
+      root.addEventListener('pointerup', endDrag);
+      root.addEventListener('pointercancel', endDrag);
+    });
+  })();
+</script>
+
+<style>
+  .aeris-career {
+    padding: 4.8rem 2rem 8rem;
+    color: #1c1c1c;
+    background: #fff;
+  }
+  .aeris-career__intro,
+  .aeris-career__life,
+  .aeris-career__split {
+    width: min(var(--fluid-container-width, 1680px), 100%);
+    margin: 0 auto;
+  }
+  .aeris-career__intro {
+    display: grid;
+    gap: 3.2rem;
+  }
+  .aeris-career__frame {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 1.6rem;
+  }
+  .aeris-career__frame img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+  .aeris-career__kicker,
+  .aeris-career__eyebrow {
+    margin: 1.6rem 0 0;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+    color: #6f6862;
+  }
+  .aeris-career__lead {
+    margin: 1.2rem 0 2.4rem;
+    max-width: 68rem;
+    font-family: Newsreader, Georgia, serif;
+    font-size: clamp(2.2rem, 3vw, 3.2rem);
+    line-height: 1.35;
+    color: #3c3834;
+  }
+  .aeris-career details {
+    border-bottom: 1px solid #e6e1da;
+  }
+  .aeris-career summary {
+    padding: 1.6rem 0;
+    cursor: pointer;
+    font-weight: 600;
+    list-style: none;
+  }
+  .aeris-career summary::-webkit-details-marker {
+    display: none;
+  }
+  .aeris-career details p,
+  .aeris-career details .rte {
+    margin: 0 0 1.6rem;
+    color: #6f6862;
+    font-size: 1.4rem;
+    line-height: 1.6;
+  }
+  .aeris-career__life {
+    display: grid;
+    gap: 2.4rem;
+    margin-top: 7.2rem;
+  }
+  .aeris-career h2 {
+    margin: 0 0 1.2rem;
+    font-family: Newsreader, Georgia, serif;
+    font-size: clamp(2.8rem, 4vw, 4rem);
+    font-weight: 400;
+  }
+  .aeris-career__show[hidden] {
+    display: none;
+  }
+  .aeris-career__show {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1.8rem;
+    aspect-ratio: 16 / 10;
+    background: #f3f0eb;
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+  }
+  .aeris-career__show.is-dragging {
+    cursor: grabbing;
+  }
+  .aeris-career__track {
+    display: flex;
+    height: 100%;
+    transition: transform 0.45s ease;
+  }
+  .aeris-career__slide {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+  }
+  .aeris-career__track img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+    -webkit-user-drag: none;
+  }
+  .aeris-career__dots {
+    position: absolute;
+    left: 50%;
+    bottom: 1.6rem;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0.7rem 1.1rem;
+    background: #fff;
+    border-radius: 999px;
+  }
+  .aeris-career__dots button {
+    width: 0.7rem;
+    height: 0.7rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: #d5d0c8;
+    cursor: pointer;
+  }
+  .aeris-career__dots button.is-active {
+    width: 1.6rem;
+    background: #1c1c1c;
+  }
+  .aeris-career__split {
+    display: grid;
+    gap: 4.8rem;
+    margin-top: 7.2rem;
+  }
+  .aeris-career__address {
+    color: #6f6862;
+    font-size: 1.4rem;
+    line-height: 1.6;
+  }
+  .aeris-career__roles-note {
+    margin: 0.4rem 0 0;
+    color: #6f6862;
+    font-size: 1.4rem;
+    line-height: 1.6;
+  }
+  .aeris-career__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 2rem;
+    padding: 1.4rem 2.8rem;
+    background: #1c1c1c;
+    color: #fff;
+    text-decoration: none;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 1.2rem;
+  }
+  .aeris-career__cta:hover {
+    background: #3c3834;
+    color: #fff;
+  }
+  @media (min-width: 990px) {
+    .aeris-career {
+      padding: 7.2rem var(--fluid-offset, 5rem) 10rem;
+    }
+    .aeris-career__intro {
+      grid-template-columns: minmax(42rem, 56rem) minmax(0, 1fr);
+      gap: clamp(6rem, 5vw, 10rem);
+      align-items: start;
+    }
+    .aeris-career__life {
+      grid-template-columns: minmax(28rem, 0.72fr) minmax(0, 1.5fr);
+      gap: clamp(4rem, 4vw, 8rem);
+      align-items: center;
+    }
+    .aeris-career__split {
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(4rem, 4vw, 8rem);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Aeris career",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Pembuka"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Label di bawah foto",
+      "default": "Careers"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Judul kecil",
+      "default": "Join our team"
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Pembuka",
+      "default": "<p>Aeris Beauté is built by people who care about craft and the customer holding the product. We are looking for artists, operators, and specialists who want to grow a beauty brand with quiet luxury at its centre.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "intro_image",
+      "label": "Foto pembuka"
+    },
+    {
+      "type": "text",
+      "id": "principles_heading",
+      "label": "Judul prinsip",
+      "default": "Our principles"
+    },
+    {
+      "type": "header",
+      "content": "Life at Aeris"
+    },
+    {
+      "type": "text",
+      "id": "life_heading",
+      "label": "Judul",
+      "default": "Life at Aeris"
+    },
+    {
+      "type": "richtext",
+      "id": "life_text",
+      "label": "Teks life",
+      "default": "<p>We work from our Jakarta studio and warehouse. The week includes product training, time with the objects we make, and room to get better at the work.</p>"
+    },
+    {
+      "type": "header",
+      "content": "FAQ"
+    },
+    {
+      "type": "text",
+      "id": "faq_heading",
+      "label": "Judul FAQ",
+      "default": "FAQ"
+    },
+    {
+      "type": "header",
+      "content": "Lowongan"
+    },
+    {
+      "type": "text",
+      "id": "roles_heading",
+      "label": "Judul lowongan",
+      "default": "Open roles"
+    },
+    {
+      "type": "textarea",
+      "id": "office_address",
+      "label": "Alamat kantor",
+      "default": "Aeris Beauté Warehouse\nJl. DI. Panjaitan No.138, RT.15/RW.2\nCipinang Besar Selatan, Jatinegara\nJakarta Timur 13410"
+    },
+    {
+      "type": "text",
+      "id": "roles_note",
+      "label": "Teks di atas tombol",
+      "default": "Current openings are listed on our careers site."
+    },
+    {
+      "type": "text",
+      "id": "apply_label",
+      "label": "Teks tombol",
+      "default": "View open roles"
+    },
+    {
+      "type": "text",
+      "id": "apply_url",
+      "label": "Link tombol",
+      "default": "https://career.aerisbeaute.com/"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "principle",
+      "name": "Prinsip",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Judul", "default": "Principle" },
+        { "type": "richtext", "id": "text", "label": "Teks", "default": "<p>Describe this principle.</p>" }
+      ]
+    },
+    {
+      "type": "slide",
+      "name": "Foto slideshow",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Foto" }
+      ]
+    },
+    {
+      "type": "faq",
+      "name": "Pertanyaan FAQ",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Pertanyaan", "default": "Question" },
+        { "type": "richtext", "id": "answer", "label": "Jawaban", "default": "<p>Answer.</p>" }
+      ]
+    }
+  ],
+  "max_blocks": 40
+}
+{% endschema %}

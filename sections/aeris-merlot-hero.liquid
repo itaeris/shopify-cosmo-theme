@@ -42,6 +42,9 @@
   if page.handle == 'collaboration' or template.suffix == 'collaboration'
     assign hide_hero = true
   endif
+  if page.handle == 'career' or page.handle == 'careers' or template.suffix == 'career'
+    assign hide_hero = true
+  endif
   if page.handle contains 'tailored-' or template.suffix contains 'tailored-'
     assign hide_hero = true
   endif

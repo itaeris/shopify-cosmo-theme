@@ -257,15 +257,24 @@
 
           {% if section.settings.about_menu != blank %}
             <ul>
+              {%- assign aeris_has_career = false -%}
               {% for link in section.settings.about_menu.links %}
                 {%- assign aeris_footer_handle = link.title | handleize -%}
                 {%- if aeris_footer_handle == 'aeris-circle' -%}{%- continue -%}{%- endif -%}
+                {%- if aeris_footer_handle == 'career' or aeris_footer_handle == 'careers' or link.url contains '/pages/career' -%}
+                  {%- assign aeris_has_career = true -%}
+                {%- endif -%}
                 <li>
                   <a href="{% render 'aeris-menu-url', menu_link: link %}">
                     {{ link.title }}
                   </a>
                 </li>
               {% endfor %}
+              {%- unless aeris_has_career -%}
+                <li>
+                  <a href="/pages/career">Career</a>
+                </li>
+              {%- endunless -%}
             </ul>
           {% endif %}
         </div>

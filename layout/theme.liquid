@@ -39,7 +39,6 @@
     {% render 'aeris-lock-zoom' %}
     <meta name="theme-color" content="">
     <link rel="canonical" href="{{ canonical_url }}">
-    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
 
     {%- if settings.favicon != blank -%}
       <link
@@ -243,6 +242,7 @@
           assign aeris_personal_page = false
           assign aeris_faq_page = false
           assign aeris_collab_page = false
+          assign aeris_career_page = false
           assign aeris_tailored_article = false
           if template.name == 'page'
             if page.handle == 'track-your-order' or page.handle == 'track-order'
@@ -270,6 +270,9 @@
           if page.handle == 'collaboration' or template.suffix == 'collaboration'
             assign aeris_collab_page = true
           endif
+          if page.handle == 'career' or page.handle == 'careers' or template.suffix == 'career'
+            assign aeris_career_page = true
+          endif
           if page.handle contains 'tailored-' or template.suffix contains 'tailored-'
             assign aeris_tailored_article = true
           endif
@@ -293,6 +296,8 @@
           {%- else -%}
             {% section 'aeris-faq' %}
           {%- endif -%}
+        {%- elsif aeris_career_page -%}
+          {% section 'aeris-career' %}
         {%- elsif aeris_collab_page -%}
           {%- if template.suffix == 'collaboration' -%}
             {{ content_for_layout }}
