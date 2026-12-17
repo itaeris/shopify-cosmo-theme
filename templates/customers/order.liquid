@@ -17,6 +17,7 @@
         <h2>{{ 'customer.order.title' | t: name: order.name }}</h2>
         {%- assign order_date = order.created_at | time_tag: format: "date_at_time" -%}
         <p>{{ 'customer.order.date_html' | t: date: order_date }}</p>
+        {%- render 'aeris-order-tracking-url', order: order -%}
         {%- if order.cancelled -%}
           {%- assign cancelled_at = order.cancelled_at | time_tag: format: "date_at_time" -%}
           <p>{{ 'customer.order.cancelled_html' | t: date: cancelled_at }}</p>

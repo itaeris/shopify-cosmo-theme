@@ -98,17 +98,25 @@
       root.dataset.ready = 'true';
       var track = root.querySelector('[data-aeris-track]');
       var dots = root.querySelectorAll('[data-aeris-dot]');
-      var total = dots.length;
+      var slides = track.querySelectorAll('.aeris-career__slide');
+      var total = slides.length;
       if (total < 2) return;
       var index = 0;
+      var position = 1;
       var startX = 0;
       var dragging = false;
       var pointerId = null;
+      var snapTimer = 0;
 
-      function go(next) {
-        index = (next + total) % total;
-        track.style.transition = '';
-        track.style.transform = 'translateX(' + (-index * 100) + '%)';
+      var firstClone = slides[0].cloneNode(true);
+      var lastClone = slides[total - 1].cloneNode(true);
+      firstClone.removeAttribute('id');
+      lastClone.removeAttribute('id');
+      track.appendChild(firstClone);
+      track.insertBefore(lastClone, track.firstChild);
+      place(1, false);
+
+      function setDots() {
         dots.forEach(function (dot, i) {
           var on = i === index;
           dot.classList.toggle('is-active', on);
@@ -117,8 +125,47 @@
         });
       }
 
+      function place(pos, animate) {
+        track.style.transition = animate ? '' : 'none';
+        track.style.transform = 'translateX(' + (-pos * 100) + '%)';
+        position = pos;
+        if (!animate) track.getBoundingClientRect();
+      }
+
+      function snapIfClone() {
+        if (position === 0) place(total, false);
+        else if (position === total + 1) place(1, false);
+      }
+
+      function go(next) {
+        var wrapForward = next >= total;
+        var wrapBackward = next < 0;
+        if (wrapForward) index = 0;
+        else if (wrapBackward) index = total - 1;
+        else index = next;
+        setDots();
+        if (wrapForward) place(total + 1, true);
+        else if (wrapBackward) place(0, true);
+        else place(index + 1, true);
+        if (wrapForward || wrapBackward) {
+          clearTimeout(snapTimer);
+          snapTimer = setTimeout(snapIfClone, 500);
+        }
+      }
+
+      track.addEventListener('transitionend', function (event) {
+        if (event.target !== track || event.propertyName !== 'transform') return;
+        clearTimeout(snapTimer);
+        snapIfClone();
+      });
+
       dots.forEach(function (dot, i) {
-        dot.addEventListener('click', function () { go(i); });
+        dot.addEventListener('click', function () {
+          if (i === index) return;
+          if (index === total - 1 && i === 0) go(index + 1);
+          else if (index === 0 && i === total - 1) go(index - 1);
+          else go(i);
+        });
       });
 
       root.addEventListener('dragstart', function (event) { event.preventDefault(); });
@@ -136,7 +183,7 @@
       root.addEventListener('pointermove', function (event) {
         if (!dragging || event.pointerId !== pointerId) return;
         var shift = event.clientX - startX;
-        track.style.transform = 'translateX(calc(' + (-index * 100) + '% + ' + shift + 'px))';
+        track.style.transform = 'translateX(calc(' + (-position * 100) + '% + ' + shift + 'px))';
       });
 
       function endDrag(event) {
@@ -314,6 +361,7 @@
     justify-content: center;
     margin-top: 2rem;
     padding: 1.4rem 2.8rem;
+    border-radius: 999px;
     background: #1c1c1c;
     color: #fff;
     text-decoration: none;

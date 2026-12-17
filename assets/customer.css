@@ -334,6 +334,15 @@
 .f-customer__account table td:first-of-type a:hover {
   box-shadow: 0 0 0 2px rgba(var(--color-foreground), 0.2);
 }
+.aeris-order-track {
+  word-break: break-word;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.f-customer__order .aeris-order-track {
+  display: inline-block;
+  margin: 0 0 25px;
+}
 
 .f-customer__order td:first-of-type {
   align-items: initial;
@@ -488,22 +497,38 @@
 }
 
 /* Addresses */
+.f-customer.f-customer__addresses {
+  max-width: 640px;
+  text-align: left;
+}
+
+.f-customer__addresses > h1 {
+  text-align: left;
+  margin-bottom: 8px;
+}
+
+.f-customer__addresses > a {
+  display: inline-flex;
+  align-items: center;
+}
+
 .f-customer__addresses h1 + a svg {
   margin-inline-end: 5px;
 }
 
-.f-customer__addresses li > button {
-  margin-inline-end: 5px;
+.f-customer__addresses > [data-address] > .btn {
+  margin-top: 28px;
 }
 
+.f-customer__addresses li > button,
 .f-customer__addresses li > button + button,
 .f-customer__addresses form button + button {
-  margin-top: 0;
+  margin: 0 8px 0 0;
 }
 
 @media screen and (min-width: 768px) {
   .f-customer__addresses li > button:first-of-type {
-    margin-top: 20px;
+    margin-top: 0;
   }
 }
 .f-customer__addresses form button:first-of-type {
@@ -529,7 +554,19 @@ label[for=AddressProvinceNew] {
 .f-customer__addresses ul {
   list-style: none;
   padding-inline-start: 0;
-  text-align: center;
+  margin-top: 28px;
+  text-align: left;
+  display: grid;
+  gap: 16px;
+}
+
+.f-customer__addresses li[data-address] {
+  margin: 0;
+  padding: 22px 22px 18px;
+  border: 1px solid #e6e1da;
+  border-radius: 16px;
+  background: #fff;
+  text-align: left;
 }
 
 .f-customer__addresses [aria-expanded=false] ~ div[id] {
@@ -542,19 +579,25 @@ label[for=AddressProvinceNew] {
 }
 
 .f-customer__addresses h2 {
-  text-align: center;
-  font-size: 30px;
+  text-align: left;
+  font-size: 22px;
 }
 
 li[data-address] > h2 {
-  text-align: center;
-  margin-bottom: 0;
-  font-size: 30px;
-  margin-bottom: 10px;
+  text-align: left;
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6f6862;
 }
 
 .f-customer__addresses ul p {
-  margin-bottom: 0;
+  margin: 0 0 18px;
+  text-align: left;
+  line-height: 1.6;
+  color: #1c1c1c;
 }
 
 .f-customer__addresses input[type=checkbox] {

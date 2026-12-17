@@ -32,6 +32,7 @@
                     {{ 'customer.orders.fulfillment_status' | t }}
                   </th>
                   <th id="ColumnTotal" scope="col" role="columnheader">{{ 'customer.orders.total' | t }}</th>
+                  <th id="ColumnTracking" scope="col" role="columnheader">Tracking</th>
                 </tr>
               </thead>
               <tbody role="rowgroup">
@@ -69,6 +70,9 @@
                     </td>
                     <td headers="RowOrder ColumnTotal" role="cell" data-label="{{ 'customer.orders.total' | t }}">
                       {{ order.total_price | money_with_currency }}
+                    </td>
+                    <td headers="RowOrder ColumnTracking" role="cell" data-label="Tracking">
+                      {%- render 'aeris-order-tracking-url', order: order -%}
                     </td>
                   </tr>
                 {%- endfor -%}

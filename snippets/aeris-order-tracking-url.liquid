@@ -1,0 +1,57 @@
+{%- comment -%}
+  Sets aeris_tracking_url from the order's courier and order number.
+  Example: https://tracking.aerisbeaute.com/tracking/lionparcel/AB6752
+{%- endcomment -%}
+{%- liquid
+  assign aeris_tracking_url = ''
+  assign aeris_carrier = ''
+
+  for method in order.shipping_methods
+    assign aeris_carrier = aeris_carrier | append: ' ' | append: method.title
+  endfor
+
+  for fulfillment in order.fulfillments
+    if fulfillment.tracking_company != blank
+      assign aeris_carrier = aeris_carrier | append: ' ' | append: fulfillment.tracking_company
+    endif
+  endfor
+
+  assign aeris_carrier = aeris_carrier | downcase
+  assign aeris_slug = ''
+
+  if aeris_carrier contains 'lion'
+    assign aeris_slug = 'lionparcel'
+  elsif aeris_carrier contains 'j&t' or aeris_carrier contains 'jnt'
+    assign aeris_slug = 'jnt'
+  elsif aeris_carrier contains 'sicepat'
+    assign aeris_slug = 'sicepat'
+  elsif aeris_carrier contains 'anteraja'
+    assign aeris_slug = 'anteraja'
+  elsif aeris_carrier contains 'ninja'
+    assign aeris_slug = 'ninja'
+  elsif aeris_carrier contains 'id express' or aeris_carrier contains 'idexpress'
+    assign aeris_slug = 'idexpress'
+  elsif aeris_carrier contains 'jne'
+    assign aeris_slug = 'jne'
+  elsif aeris_carrier contains 'pos'
+    assign aeris_slug = 'pos'
+  elsif aeris_carrier contains 'wahana'
+    assign aeris_slug = 'wahana'
+  elsif aeris_carrier contains 'tiki'
+    assign aeris_slug = 'tiki'
+  elsif aeris_carrier contains 'grab'
+    assign aeris_slug = 'grab'
+  elsif aeris_carrier contains 'dhl'
+    assign aeris_slug = 'dhl'
+  elsif aeris_carrier contains 'sap'
+    assign aeris_slug = 'sap'
+  endif
+
+  assign aeris_order_no = order.name | remove: '#' | strip
+  if aeris_slug != blank and aeris_order_no != blank
+    assign aeris_tracking_url = 'https://tracking.aerisbeaute.com/tracking/' | append: aeris_slug | append: '/' | append: aeris_order_no
+  endif
+-%}
+{%- if aeris_tracking_url != blank -%}
+  <a class="aeris-order-track" href="{{ aeris_tracking_url }}" target="_blank" rel="noopener">{{ aeris_tracking_url }}</a>
+{%- endif -%}
