@@ -468,6 +468,7 @@
         },
         "slide_pa4V4F": {
           "type": "slide",
+          "disabled": true,
           "settings": {
             "image": "shopify://shop_images/WEB_BANNER_-_DEC_-_2.jpg",
             "image_mobile": "shopify://shop_images/WEB_BANNER_-_DEC_-_2.jpg",
@@ -503,16 +504,6 @@
             "link": ""
           }
         },
-        "feature_qyJnyL": {
-          "type": "feature",
-          "settings": {
-            "product": "coco-vanity-bag",
-            "image": "shopify://shop_images/WEB_BANNER_-_DEC_-_2.jpg",
-            "title": "",
-            "subtitle": "",
-            "link": ""
-          }
-        },
         "feature_KYjDFY": {
           "type": "feature",
           "settings": {
@@ -540,7 +531,6 @@
         "slide_3CRmNr",
         "feature_cLAcxz",
         "feature_93mLap",
-        "feature_qyJnyL",
         "feature_KYjDFY",
         "feature_wLp4EJ"
       ],
@@ -847,6 +837,7 @@
       "blocks": {
         "image_comparsion_MKPzdU": {
           "type": "image_comparsion",
+          "disabled": true,
           "settings": {
             "layout": "horizontal",
             "image_height": "medium",
@@ -867,6 +858,7 @@
         },
         "text_yzDt4M": {
           "type": "text",
+          "disabled": true,
           "settings": {
             "color_scheme": "",
             "title": "<strong>Custom Monogramming</strong> with every purchase of <em>Coco Vanity Bag</em>",
@@ -897,6 +889,7 @@
         "image_comparsion_MKPzdU",
         "text_yzDt4M"
       ],
+      "disabled": true,
       "settings": {
         "container": "container",
         "color_schema": "",
